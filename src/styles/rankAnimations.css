@@ -1,0 +1,90 @@
+@keyframes rank-fly-up {
+  0% {
+    transform: translate3d(0, 115vh, 0) rotate(var(--start-rot, -12deg)) scale(0.92);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--max-opacity, 0.24);
+  }
+  88% {
+    opacity: var(--max-opacity, 0.24);
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 36px), -22vh, 0) rotate(var(--end-rot, 16deg)) scale(1.04);
+    opacity: 0;
+  }
+}
+
+@keyframes box-particle-fly {
+  0% {
+    transform: translate3d(0, var(--box-start-y, 190px), 0) rotate(var(--box-start-rot, -14deg)) scale(0.86);
+    opacity: 0;
+  }
+  16% {
+    opacity: var(--box-opacity, 0.55);
+  }
+  84% {
+    opacity: var(--box-opacity, 0.55);
+  }
+  100% {
+    transform: translate3d(var(--box-drift-x, 18px), var(--box-end-y, -60px), 0) rotate(var(--box-end-rot, 18deg)) scale(1.06);
+    opacity: 0;
+  }
+}
+
+@keyframes card-sheen-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  65%, 100% {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+@keyframes special-border-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18), 0 12px 28px -8px rgba(0, 0, 0, 0.65);
+  }
+  50% {
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.42), 0 16px 36px -6px rgba(255, 255, 255, 0.22);
+  }
+}
+
+.rank-fly-item {
+  position: absolute;
+  will-change: transform, opacity;
+  animation-name: rank-fly-up;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.box-fly-item {
+  position: absolute;
+  top: 0;
+  will-change: transform, opacity;
+  animation-name: box-particle-fly;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.special-card-sweep {
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.14),
+    rgba(255, 255, 255, 0.28),
+    rgba(255, 255, 255, 0.14),
+    transparent
+  );
+  animation: card-sheen-sweep 3.4s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.special-card-active {
+  animation: special-border-pulse 2.6s ease-in-out infinite;
+}
+`
