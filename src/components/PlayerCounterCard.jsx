@@ -32,6 +32,7 @@ export function PlayerCounterCard({
   activeRank,
   compact = false,
   dense = false,
+  tiny = false,
   onDelta,
   onResetPlayer,
   onOpenEdit,
@@ -55,19 +56,41 @@ export function PlayerCounterCard({
   const actionIconClass = dense ? 'w-5 h-5' : compact ? 'w-6 h-6' : 'w-7 h-7';
   const headerIconClass = compact ? 'w-4 h-4' : 'w-5 h-5';
 
-  const horizontalScoreClass = dense ? 'text-2xl' : 'text-3xl';
-  const horizontalIconClass = dense ? 'w-4 h-4' : 'w-5 h-5';
-  const horizontalBtnClass = dense ? 'h-9 w-8' : 'h-11 w-9';
-  const horizontalNameClass = dense ? 'text-xs' : 'text-sm';
-  const horizontalMetaClass = dense ? 'text-[9px]' : 'text-[10px]';
-  const horizontalPadding = dense ? 'px-1.5 py-1.5 gap-1' : 'px-2 py-2 gap-1.5';
-  const horizontalSpecialPadding = dense
-    ? 'px-2 pt-5 pb-2 gap-1'
-    : 'px-2.5 pt-6 pb-2.5 gap-1.5';
+  const horizontalScoreClass = tiny ? 'text-2xl' : dense ? 'text-3xl' : 'text-4xl';
+  const horizontalIconClass = tiny
+    ? 'w-4 h-4'
+    : dense
+      ? 'w-5 h-5'
+      : 'w-6 h-6';
+  const horizontalBtnClass = tiny
+    ? 'h-9 w-8'
+    : dense
+      ? 'h-10 w-9'
+      : 'h-12 w-10';
+  const horizontalNameClass = tiny
+    ? 'text-[11px]'
+    : dense
+      ? 'text-xs'
+      : 'text-sm';
+  const horizontalMetaClass = tiny
+    ? 'text-[8px]'
+    : dense
+      ? 'text-[9px]'
+      : 'text-[10px]';
+  const horizontalPadding = tiny
+    ? 'px-1 py-1 gap-0.5'
+    : dense
+      ? 'px-1.5 py-1.5 gap-1'
+      : 'px-2 py-2 gap-1.5';
+  const horizontalSpecialPadding = tiny
+    ? 'px-1.5 pt-4 pb-1.5 gap-0.5'
+    : dense
+      ? 'px-2 pt-5 pb-2 gap-1'
+      : 'px-2.5 pt-6 pb-2.5 gap-1.5';
 
   const compactRow = (
     <div
-      className={`relative z-10 flex items-center ${
+      className={`relative z-10 flex items-center w-full h-full ${
         isSpecial ? horizontalSpecialPadding : horizontalPadding
       }`}
     >
@@ -148,8 +171,8 @@ export function PlayerCounterCard({
       }}
       className={
         isSpecial
-          ? 'relative overflow-hidden'
-          : 'relative rounded-[26px] overflow-hidden juicy transition-all duration-300'
+          ? 'relative overflow-hidden h-full flex flex-col'
+          : 'relative rounded-[26px] overflow-hidden juicy transition-all duration-300 h-full flex flex-col'
       }
     >
       {isSpecial && <PlayerBoxFlyingAnimation rankId={activeRank.id} />}
@@ -162,7 +185,7 @@ export function PlayerCounterCard({
         <>
       <div
         style={{ backgroundColor: headerBackground, color: headerTextColor }}
-        className={`relative z-10 flex items-center justify-between border-b border-white/15 ${
+        className={`relative z-10 shrink-0 flex items-center justify-between border-b border-white/15 ${
           compact ? 'px-2' : 'px-4'
         } ${
           isSpecial
@@ -213,7 +236,7 @@ export function PlayerCounterCard({
       </div>
 
       <div
-        className={`relative z-10 grid grid-cols-5 items-center ${bodyMinHeight} ${
+        className={`relative z-10 grid grid-cols-5 items-center flex-1 ${bodyMinHeight} ${
           compact ? 'px-1.5 py-2' : 'px-3 py-4'
         }`}
       >
@@ -273,7 +296,7 @@ export function PlayerCounterCard({
         '--special-glow-soft': `${specialBorderColor}66`,
         '--special-glow-strong': `${specialBorderColor}AA`,
       }}
-      className="special-shape-glow relative"
+      className="special-shape-glow relative h-full min-h-0"
     >
       {card}
     </div>

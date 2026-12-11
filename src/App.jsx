@@ -66,6 +66,7 @@ export function App() {
 
   const isCompactCards = players.length >= 3;
   const isDenseCards = players.length > 4;
+  const isTinyCards = players.length > 6;
 
   const totalSum = useMemo(
     () => players.reduce((sum, p) => sum + p.score, 0),
@@ -197,7 +198,7 @@ export function App() {
   return (
     <div
       style={{ background: pageBackground }}
-      className="min-h-screen text-white relative transition-colors duration-500 flex flex-col game-shell"
+      className="h-[100dvh] overflow-hidden text-white relative transition-colors duration-500 flex flex-col game-shell"
     >
       <RankFlyingBackground rankId={activeRank.id} />
 
@@ -261,9 +262,16 @@ export function App() {
         </div>
       </header>
 
-      <main className="relative z-10 flex-1 max-w-xl w-full mx-auto px-3.5 pt-3.5 pb-24">
+      <main className="relative z-10 flex-1 min-h-0 overflow-y-auto flex flex-col max-w-xl w-full mx-auto px-3.5 pt-3.5 pb-24">
         {activeTab === 'counters' && (
-          <div className="space-y-2.5">
+          <div
+            className={players.length ? 'grid gap-2.5 flex-1 min-h-0' : 'space-y-3.5'}
+            style={
+              players.length
+                ? { gridTemplateRows: `repeat(${players.length}, minmax(0, 1fr))` }
+                : undefined
+            }
+          >
             {players.map((player) => {
               const matchedWord = findMatchedSpecialWord(player.name, specialWords);
               return (
@@ -274,6 +282,7 @@ export function App() {
                   activeRank={activeRank}
                   compact={isCompactCards}
                   dense={isDenseCards}
+                  tiny={isTinyCards}
                   onDelta={applyScoreDelta}
                   onResetPlayer={handleResetPlayer}
                   onOpenEdit={(id) =>
