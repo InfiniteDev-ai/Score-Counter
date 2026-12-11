@@ -1,16 +1,7 @@
 import React, { useState } from 'react';
 import { RankArtwork } from './RankArtwork';
+import { AppLogo } from './AppLogo';
 import { getContrastTextColor } from '../utils/playerHelpers';
-
-const BALLS = [
-  { color: '#D62828', delay: '0s' },
-  { color: '#F4D03F', delay: '0.12s' },
-  { color: '#2E9E5B', delay: '0.24s' },
-  { color: '#8B5A2B', delay: '0.36s' },
-  { color: '#2F6FED', delay: '0.48s' },
-  { color: '#E86AA6', delay: '0.6s' },
-  { color: '#1B1B1B', delay: '0.72s' },
-];
 
 const TIPS = [
   'Tap − or + to change a player score.',
@@ -39,21 +30,7 @@ export function IntroModal({ activeRank, onClose }) {
         />
 
         <div className="relative px-6 pt-7 pb-6 text-center">
-          <div className="flex items-end justify-center gap-1.5 mb-4">
-            {BALLS.map((ball, index) => (
-              <span
-                key={ball.color}
-                className={`intro-ball rounded-full shadow-lg ${
-                  index === 0 ? 'w-5 h-5' : 'w-4 h-4'
-                }`}
-                style={{
-                  backgroundColor: ball.color,
-                  animationDelay: ball.delay,
-                  boxShadow: 'inset -1px -2px 3px rgba(0,0,0,0.35), 0 3px 6px rgba(0,0,0,0.4)',
-                }}
-              />
-            ))}
-          </div>
+          <AppLogo className="w-20 h-20 mx-auto mb-3" />
 
           <h1 className="text-2xl font-black tracking-tight">Snooker Score Counter</h1>
           <p className="text-xs text-white/60 mt-1">
