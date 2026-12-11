@@ -41,12 +41,14 @@
   }
 }
 
-@keyframes special-border-pulse {
+@keyframes special-shape-pulse {
   0%, 100% {
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18), 0 12px 28px -8px rgba(0, 0, 0, 0.65);
+    filter: drop-shadow(0 0 7px var(--special-glow-soft))
+      drop-shadow(0 12px 22px rgba(0, 0, 0, 0.45));
   }
   50% {
-    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.42), 0 16px 36px -6px rgba(255, 255, 255, 0.22);
+    filter: drop-shadow(0 0 18px var(--special-glow-strong))
+      drop-shadow(0 16px 26px rgba(0, 0, 0, 0.5));
   }
 }
 
@@ -74,17 +76,32 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 255, 255, 0.14),
     rgba(255, 255, 255, 0.28),
-    rgba(255, 255, 255, 0.14),
+    rgba(255, 255, 255, 0.55),
+    rgba(255, 255, 255, 0.28),
     transparent
   );
-  animation: card-sheen-sweep 3.4s ease-in-out infinite;
+  animation: card-sheen-sweep 2.8s ease-in-out infinite;
   pointer-events: none;
   z-index: 2;
 }
 
-.special-card-active {
-  animation: special-border-pulse 2.6s ease-in-out infinite;
+.special-card-gloss {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    linear-gradient(
+      122deg,
+      rgba(255, 255, 255, 0.55) 0%,
+      rgba(255, 255, 255, 0.22) 20%,
+      rgba(255, 255, 255, 0.04) 42%,
+      transparent 60%
+    ),
+    linear-gradient(300deg, rgba(255, 255, 255, 0.22) 0%, transparent 38%);
 }
-`
+
+.special-shape-glow {
+  animation: special-shape-pulse 2.6s ease-in-out infinite;
+}

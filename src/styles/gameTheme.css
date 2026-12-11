@@ -1,0 +1,125 @@
+/* ── Playful game-like theme ── */
+
+.game-shell {
+  position: relative;
+  isolation: isolate;
+}
+
+.game-shell::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 10% 8%, rgba(255, 255, 255, 0.24), transparent 26%),
+    radial-gradient(circle at 88% 4%, rgba(255, 255, 255, 0.18), transparent 22%),
+    radial-gradient(circle at 50% 112%, rgba(0, 0, 0, 0.22), transparent 55%);
+}
+
+.game-shell::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.45;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.4) 1.5px, transparent 2px),
+    radial-gradient(rgba(255, 255, 255, 0.24) 1px, transparent 1.5px);
+  background-size: 130px 130px, 78px 78px;
+  background-position: 0 0, 32px 44px;
+}
+
+.juicy {
+  position: relative;
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.4) 0%,
+    rgba(255, 255, 255, 0.08) 30%,
+    transparent 52%
+  );
+  box-shadow:
+    0 6px 0 rgba(0, 0, 0, 0.22),
+    0 16px 28px rgba(0, 0, 0, 0.28),
+    inset 0 2px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.12);
+}
+
+.juicy-btn {
+  position: relative;
+  overflow: hidden;
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.4),
+    rgba(255, 255, 255, 0.05) 46%,
+    transparent 60%
+  );
+  box-shadow:
+    0 4px 0 rgba(0, 0, 0, 0.28),
+    0 8px 14px rgba(0, 0, 0, 0.22),
+    inset 0 2px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.18);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+
+.juicy-btn:hover {
+  filter: brightness(1.05);
+}
+
+.juicy-btn:active {
+  transform: translateY(3px) scale(0.99);
+  box-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.28),
+    inset 0 2px 0 rgba(255, 255, 255, 0.35);
+}
+
+.juicy-btn:disabled {
+  transform: none;
+  filter: saturate(0.85);
+}
+
+.juicy-bar {
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.25),
+    0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.juicy-bar > div {
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+}
+
+.score-pop {
+  text-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.18),
+    0 6px 14px rgba(0, 0, 0, 0.18);
+}
+
+.game-header {
+  box-shadow:
+    0 4px 0 rgba(0, 0, 0, 0.18),
+    0 12px 24px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.game-nav {
+  box-shadow:
+    0 -4px 0 rgba(0, 0, 0, 0.18),
+    0 -12px 26px rgba(0, 0, 0, 0.25),
+    inset 0 2px 0 rgba(255, 255, 255, 0.16);
+}
+
+.nav-pill-active {
+  box-shadow:
+    0 3px 0 rgba(0, 0, 0, 0.28),
+    0 6px 12px rgba(0, 0, 0, 0.25),
+    inset 0 2px 0 rgba(255, 255, 255, 0.55);
+}
+
+.juicy-chip {
+  box-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}

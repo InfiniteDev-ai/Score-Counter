@@ -5,7 +5,7 @@ import {
   PLAYER_COLOR_PALETTE,
 } from './data/snookerConfig';
 import { useRankSystem } from './hooks/useRankSystem';
-import { findMatchedSpecialWord } from './utils/playerHelpers';
+import { findMatchedSpecialWord, shadeHex } from './utils/playerHelpers';
 import {
   ChevronDownIcon,
   CountersNavIcon,
@@ -38,6 +38,7 @@ export function App() {
 
   const {
     rankClicks,
+    upgradedThisCycle,
     earnedRank,
     nextRank,
     activeRank,
@@ -50,6 +51,23 @@ export function App() {
     selectRankTheme,
     resetRankProgress,
   } = useRankSystem();
+
+  const pageBackground = useMemo(
+    () =>
+      `radial-gradient(120% 100% at 50% -10%, ${shadeHex(
+        activeRank.appBg,
+        30
+      )} 0%, ${activeRank.appBg} 48%, ${shadeHex(
+        activeRank.appBg,
+        -25
+      )} 100%)`,
+    [activeRank.appBg]
+  );
+
+  const playerColumns =
+    players.length <= 2 ? 1 : players.length <= 4 ? 2 : 3;
+  const isCompactCards = players.length >= 3;
+  const isDenseCards = players.length > 4;
 
   const totalSum = useMemo(
     () => players.reduce((sum, p) => sum + p.score, 0),
@@ -180,8 +198,8 @@ export function App() {
 
   return (
     <div
-      style={{ backgroundColor: activeRank.appBg }}
-      className="min-h-screen text-white relative transition-colors duration-500 flex flex-col"
+      style={{ background: pageBackground }}
+      className="min-h-screen text-white relative transition-colors duration-500 flex flex-col game-shell"
     >
       <RankFlyingBackground rankId={activeRank.id} />
 
@@ -190,7 +208,7 @@ export function App() {
           backgroundColor: activeRank.headerBg,
           borderColor: activeRank.surfaceBorder,
         }}
-        className="sticky top-0 z-20 border-b backdrop-blur-xs"
+        className="sticky top-0 z-20 border-b backdrop-blur-xs game-header"
       >
         <div className="max-w-xl mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
@@ -201,15 +219,17 @@ export function App() {
                 backgroundColor: activeRank.badgeBg,
                 color: activeRank.badgeText,
               }}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-white/10"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-white/10 juicy-chip"
             >
               <span>{activeRank.name}</span>
               <ChevronDownIcon className="w-3.5 h-3.5" />
             </button>
-            <span className="text-xs opacity-65 font-medium">F{frameNumber}</span>
+            <span className="text-xs opacity-65 font-medium bg-white/10 px-2 py-1 rounded-lg">
+              F{frameNumber}
+            </span>
           </div>
 
-          <div className="text-center leading-tight">
+          <div className="text-center leading-tight bg-white/10 rounded-xl px-3 py-1 juicy-chip">
             <div className="text-base font-bold tabular-nums">{totalSum}</div>
             <div className="text-[11px] opacity-65">Sum</div>
           </div>
@@ -219,7 +239,7 @@ export function App() {
               type="button"
               onClick={() => setFormModalState({ mode: 'add', playerId: null })}
               aria-label="Add player"
-              className="p-2 rounded-xl hover:bg-white/10 active:scale-95 transition"
+              className="p-2 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 transition juicy-chip"
             >
               <PlusIcon className="w-6 h-6" />
             </button>
@@ -227,7 +247,7 @@ export function App() {
               type="button"
               onClick={() => setShowHistoryModal(true)}
               aria-label="Score history"
-              className="p-2 rounded-xl hover:bg-white/10 active:scale-95 transition"
+              className="p-2 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 transition juicy-chip"
             >
               <HistoryIcon className="w-5 h-5" />
             </button>
@@ -235,7 +255,7 @@ export function App() {
               type="button"
               onClick={() => setShowMenuModal(true)}
               aria-label="More options"
-              className="p-2 rounded-xl hover:bg-white/10 active:scale-95 transition"
+              className="p-2 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 transition juicy-chip"
             >
               <DotsVerticalIcon className="w-5 h-5" />
             </button>
@@ -245,7 +265,18 @@ export function App() {
 
       <main className="relative z-10 flex-1 max-w-xl w-full mx-auto px-3.5 pt-3.5 pb-24">
         {activeTab === 'counters' && (
-          <div className="space-y-3.5">
+          <div
+            className={
+              players.length > 0 ? 'grid gap-2.5 items-stretch' : 'space-y-3.5'
+            }
+            style={
+              players.length > 0
+                ? {
+                    gridTemplateColumns: `repeat(${playerColumns}, minmax(0, 1fr))`,
+                  }
+                : undefined
+            }
+          >
             {players.map((player) => {
               const matchedWord = findMatchedSpecialWord(player.name, specialWords);
               return (
@@ -254,6 +285,8 @@ export function App() {
                   player={player}
                   matchedSpecialWord={matchedWord}
                   activeRank={activeRank}
+                  compact={isCompactCards}
+                  dense={isDenseCards}
                   onDelta={applyScoreDelta}
                   onResetPlayer={handleResetPlayer}
                   onOpenEdit={(id) =>
@@ -270,7 +303,7 @@ export function App() {
                   backgroundColor: activeRank.surfaceBg,
                   borderColor: activeRank.surfaceBorder,
                 }}
-                className="rounded-3xl border p-8 text-center space-y-3"
+                className="rounded-3xl border p-8 text-center space-y-3 juicy"
               >
                 <p className="font-semibold">No players yet</p>
                 <p className="text-xs opacity-70">
@@ -283,7 +316,7 @@ export function App() {
                     backgroundColor: activeRank.accentBg,
                     color: activeRank.accentText,
                   }}
-                  className="px-4 py-2.5 rounded-2xl text-sm font-bold"
+                  className="px-4 py-2.5 rounded-2xl text-sm font-bold juicy-btn"
                 >
                   + Add Player
                 </button>
@@ -295,6 +328,7 @@ export function App() {
         {activeTab === 'rank' && (
           <RankView
             rankClicks={rankClicks}
+            upgradedThisCycle={upgradedThisCycle}
             earnedRank={earnedRank}
             nextRank={nextRank}
             activeRank={activeRank}
@@ -327,7 +361,7 @@ export function App() {
           backgroundColor: activeRank.navBg,
           borderColor: activeRank.surfaceBorder,
         }}
-        className="fixed bottom-0 inset-x-0 z-20 border-t"
+        className="fixed bottom-0 inset-x-0 z-20 border-t rounded-t-3xl game-nav"
       >
         <div className="max-w-xl mx-auto grid grid-cols-4 px-2 py-1.5">
           {[
@@ -342,7 +376,7 @@ export function App() {
                 key={id}
                 type="button"
                 onClick={() => setActiveTab(id)}
-                className="flex flex-col items-center justify-center py-1 rounded-2xl transition"
+                className="flex flex-col items-center justify-center py-1 rounded-2xl transition active:scale-95"
               >
                 <span
                   style={
@@ -354,7 +388,9 @@ export function App() {
                       : undefined
                   }
                   className={`px-4 py-1 rounded-full transition ${
-                    active ? 'font-semibold' : 'opacity-65 hover:opacity-100'
+                    active
+                      ? 'font-semibold nav-pill-active'
+                      : 'opacity-65 hover:opacity-100'
                   }`}
                 >
                   <Icon className="w-5 h-5" />
@@ -400,7 +436,7 @@ export function App() {
               backgroundColor: activeRank.surfaceBg,
               borderColor: activeRank.surfaceBorder,
             }}
-            className="w-full max-w-md rounded-3xl border p-5 space-y-3 max-h-[80vh] flex flex-col"
+            className="w-full max-w-md rounded-3xl border p-5 space-y-3 max-h-[80vh] flex flex-col juicy"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">
@@ -410,7 +446,7 @@ export function App() {
                   type="button"
                   disabled={history.length === 0}
                   onClick={handleUndo}
-                  className="px-3 py-1 rounded-xl bg-white/15 text-xs font-semibold disabled:opacity-35"
+                  className="px-3 py-1 rounded-xl bg-white/15 text-xs font-semibold disabled:opacity-35 juicy-btn"
                 >
                   Undo Last
                 </button>
@@ -455,21 +491,21 @@ export function App() {
               backgroundColor: activeRank.surfaceBg,
               borderColor: activeRank.surfaceBorder,
             }}
-            className="w-full max-w-sm rounded-3xl border p-4 space-y-2"
+            className="w-full max-w-sm rounded-3xl border p-4 space-y-2 juicy"
             onClick={(e) => e.stopPropagation()}
           >
             <h3 className="font-bold text-sm px-2 pb-1">Match Options</h3>
             <button
               type="button"
               onClick={handleStartNextFrame}
-              className="w-full py-2.5 px-3.5 rounded-2xl bg-white/10 hover:bg-white/15 text-left text-sm font-semibold"
+              className="w-full py-2.5 px-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-left text-sm font-semibold juicy-btn"
             >
               Start Next Frame (Frame {frameNumber + 1})
             </button>
             <button
               type="button"
               onClick={handleResetAllScores}
-              className="w-full py-2.5 px-3.5 rounded-2xl bg-white/10 hover:bg-white/15 text-left text-sm font-semibold"
+              className="w-full py-2.5 px-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-left text-sm font-semibold juicy-btn"
             >
               Reset All Scores to 0
             </button>
@@ -479,7 +515,7 @@ export function App() {
                 setShowMenuModal(false);
                 setActiveTab('rank');
               }}
-              className="w-full py-2.5 px-3.5 rounded-2xl bg-white/10 hover:bg-white/15 text-left text-sm font-semibold"
+              className="w-full py-2.5 px-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-left text-sm font-semibold juicy-btn"
             >
               Open Rank & Theme Upgrades
             </button>

@@ -1,12 +1,37 @@
 import React from 'react';
-import { resolvePlayerPalette } from '../utils/playerHelpers';
+import { getContrastTextColor, resolvePlayerPalette, shadeHex } from '../utils/playerHelpers';
 import { MinusIcon, PencilIcon, PlusIcon, ResetIcon } from './Icons';
 import { PlayerBoxFlyingAnimation } from './PlayerBoxFlyingAnimation';
+
+function octagonShape(cut) {
+  return `polygon(${cut}px 0, calc(100% - ${cut}px) 0, 100% ${cut}px, 100% calc(100% - ${cut}px), calc(100% - ${cut}px) 100%, ${cut}px 100%, 0 calc(100% - ${cut}px), 0 ${cut}px)`;
+}
+
+// Each rank gets a box silhouette inspired by its material artwork.
+const SPECIAL_SHAPES = {
+  bronze: { borderRadius: '10px' },
+  silver: { clipPath: octagonShape(12) },
+  gold: { clipPath: 'polygon(3% 0, 97% 0, 100% 100%, 0 100%)' },
+  platinum: { clipPath: octagonShape(20) },
+  diamond: { clipPath: octagonShape(26) },
+  master: {
+    clipPath:
+      'polygon(0 16px, 10% 2px, 20% 16px, 30% 2px, 40% 16px, 50% 2px, 60% 16px, 70% 2px, 80% 16px, 90% 2px, 100% 16px, 100% 100%, 0 100%)',
+  },
+  grand_master: {
+    clipPath:
+      'polygon(0 16px, 16% 8px, 32% 16px, 50% 0, 68% 16px, 84% 8px, 100% 16px, 100% 100%, 0 100%)',
+  },
+};
+
+const DEFAULT_SHAPE = { borderRadius: '26px' };
 
 export function PlayerCounterCard({
   player,
   matchedSpecialWord,
   activeRank,
+  compact = false,
+  dense = false,
   onDelta,
   onResetPlayer,
   onOpenEdit,
@@ -15,45 +40,78 @@ export function PlayerCounterCard({
   const isSpecial = Boolean(matchedSpecialWord);
   const basePalette = resolvePlayerPalette(player);
 
-  const cardBackground = isSpecial ? activeRank.specialBoxGradient : basePalette.bg;
+  const specialCardBg = shadeHex(activeRank.appBg, 18);
+  const specialBorderColor = shadeHex(specialCardBg, 40);
+  const shape = SPECIAL_SHAPES[activeRank.id] || DEFAULT_SHAPE;
+  const cardBackground = isSpecial ? specialCardBg : basePalette.bg;
   const headerBackground = isSpecial ? activeRank.specialHeaderBg : basePalette.header;
-  const textColor = isSpecial ? activeRank.specialText : basePalette.text;
-  const borderStyle = isSpecial
-    ? `2px solid ${activeRank.specialBorder}`
-    : '1px solid rgba(255,255,255,0.08)';
+  const headerTextColor = isSpecial ? activeRank.specialText : basePalette.text;
+  const textColor = isSpecial
+    ? getContrastTextColor(specialCardBg)
+    : basePalette.text;
+  const scoreTextClass = dense ? 'text-3xl' : compact ? 'text-4xl' : 'text-6xl';
+  const bodyMinHeight = dense ? 'min-h-[76px]' : compact ? 'min-h-[88px]' : 'min-h-[152px]';
+  const zoneMinHeight = dense ? 'min-h-[64px]' : compact ? 'min-h-[76px]' : 'min-h-[124px]';
+  const actionIconClass = dense ? 'w-4 h-4' : compact ? 'w-5 h-5' : 'w-7 h-7';
+  const headerIconClass = compact ? 'w-4 h-4' : 'w-5 h-5';
 
-  return (
+  const card = (
     <div
       style={{
-        background: cardBackground,
+        backgroundColor: cardBackground,
         color: textColor,
-        border: borderStyle,
+        border: isSpecial ? 'none' : '3px solid rgba(255,255,255,0.45)',
+        ...(isSpecial
+          ? {
+              clipPath: shape.clipPath,
+              borderRadius: shape.borderRadius,
+            }
+          : {}),
       }}
-      className={`relative rounded-[26px] overflow-hidden shadow-lg transition-all duration-300 ${
-        isSpecial ? 'special-card-active' : ''
-      }`}
+      className={
+        isSpecial
+          ? 'relative overflow-hidden'
+          : 'relative rounded-[26px] overflow-hidden juicy transition-all duration-300'
+      }
     >
       {isSpecial && <PlayerBoxFlyingAnimation rankId={activeRank.id} />}
+      {isSpecial && <div className="special-card-gloss" />}
       {isSpecial && <div className="special-card-sweep" />}
 
       <div
-        style={{ backgroundColor: headerBackground, color: textColor }}
-        className="relative z-10 flex items-center justify-between px-4 py-3"
+        style={{ backgroundColor: headerBackground, color: headerTextColor }}
+        className={`relative z-10 flex items-center justify-between border-b border-white/15 ${
+          compact ? 'px-2' : 'px-4'
+        } ${
+          isSpecial
+            ? compact
+              ? 'pt-4 pb-2'
+              : 'pt-5 pb-3'
+            : compact
+              ? 'py-2'
+              : 'py-3'
+        }`}
       >
         <button
           type="button"
           onClick={() => onResetPlayer(player.id)}
           title="Reset player score"
-          className="p-1.5 rounded-full hover:bg-black/15 active:scale-95 transition"
+          className={`${
+            compact ? 'p-1' : 'p-1.5'
+          } rounded-full hover:bg-black/15 active:scale-95 transition`}
         >
-          <ResetIcon className="w-5 h-5" />
+          <ResetIcon className={headerIconClass} />
         </button>
 
-        <div className="flex items-center gap-2 min-w-0">
-          <span className="font-semibold text-base tracking-tight truncate">
+        <div className={`flex items-center ${compact ? 'gap-1' : 'gap-2'} min-w-0`}>
+          <span
+            className={`font-semibold tracking-tight truncate ${
+              compact ? 'text-sm' : 'text-base'
+            }`}
+          >
             {player.name}
           </span>
-          {isSpecial && (
+          {isSpecial && !compact && (
             <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-black/30 text-white border border-white/25">
               {matchedSpecialWord} · {activeRank.name}
             </span>
@@ -64,33 +122,46 @@ export function PlayerCounterCard({
           type="button"
           onClick={() => onOpenEdit(player.id)}
           title="Edit player name or color"
-          className="p-1.5 rounded-full hover:bg-black/15 active:scale-95 transition"
+          className={`${
+            compact ? 'p-1' : 'p-1.5'
+          } rounded-full hover:bg-black/15 active:scale-95 transition`}
         >
-          <PencilIcon className="w-5 h-5" />
+          <PencilIcon className={headerIconClass} />
         </button>
       </div>
 
-      <div className="relative z-10 grid grid-cols-5 items-center min-h-[152px] px-3 py-4">
+      <div
+        className={`relative z-10 grid grid-cols-5 items-center ${bodyMinHeight} ${
+          compact ? 'px-1.5 py-2' : 'px-3 py-4'
+        }`}
+      >
         <button
           type="button"
           onClick={() => onDelta(player.id, -1)}
           aria-label={`Subtract 1 from ${player.name}`}
-          className="col-span-1 h-full min-h-[124px] flex items-center justify-center rounded-2xl opacity-75 hover:opacity-100 hover:bg-black/10 active:scale-95 transition"
+          className={`col-span-1 h-full ${zoneMinHeight} flex items-center justify-center rounded-2xl opacity-75 hover:opacity-100 hover:bg-black/10 active:scale-95 transition`}
         >
-          <MinusIcon className="w-7 h-7" />
+          <MinusIcon className={actionIconClass} />
         </button>
 
         <button
           type="button"
           onClick={() => onOpenKeypad(player.id)}
           aria-label={`Open keypad for ${player.name}, current score ${player.score}`}
-          className="col-span-3 h-full min-h-[124px] flex flex-col items-center justify-center rounded-2xl hover:bg-black/10 active:scale-[0.99] transition"
+          className={`col-span-3 h-full ${zoneMinHeight} flex flex-col items-center justify-center rounded-2xl hover:bg-black/10 active:scale-[0.99] transition`}
         >
-          <span className="text-6xl font-bold leading-none tabular-nums tracking-tight">
+          <span
+            className={`${scoreTextClass} font-bold leading-none tabular-nums tracking-tight score-pop`}
+          >
             {player.score}
           </span>
-          <span className="mt-2 text-xs font-medium opacity-75">
-            Break: {player.currentBreak} · High: {player.highestBreak} · Tap for keypad
+          <span
+            className={`${
+              compact ? 'mt-1 text-[10px] leading-tight' : 'mt-2 text-xs'
+            } font-medium opacity-75`}
+          >
+            Break: {player.currentBreak} · High: {player.highestBreak}
+            {!compact && ' · Tap for keypad'}
           </span>
         </button>
 
@@ -98,11 +169,29 @@ export function PlayerCounterCard({
           type="button"
           onClick={() => onDelta(player.id, 1)}
           aria-label={`Add 1 to ${player.name}`}
-          className="col-span-1 h-full min-h-[124px] flex items-center justify-center rounded-2xl opacity-75 hover:opacity-100 hover:bg-black/10 active:scale-95 transition"
+          className={`col-span-1 h-full ${zoneMinHeight} flex items-center justify-center rounded-2xl opacity-75 hover:opacity-100 hover:bg-black/10 active:scale-95 transition`}
         >
-          <PlusIcon className="w-7 h-7" />
+          <PlusIcon className={actionIconClass} />
         </button>
       </div>
+    </div>
+  );
+
+  if (!isSpecial) return card;
+
+  return (
+    <div
+      style={{
+        background: specialBorderColor,
+        padding: '2px',
+        clipPath: shape.clipPath,
+        borderRadius: shape.borderRadius,
+        '--special-glow-soft': `${specialBorderColor}66`,
+        '--special-glow-strong': `${specialBorderColor}AA`,
+      }}
+      className="special-shape-glow relative"
+    >
+      {card}
     </div>
   );
 }

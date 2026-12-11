@@ -49,7 +49,7 @@ export function ScoreKeypadModal({ player, activeRank, onClose, onApplyDelta }) 
           backgroundColor: activeRank.surfaceBg,
           borderColor: activeRank.surfaceBorder,
         }}
-        className="w-full max-w-md rounded-3xl border p-4 text-white shadow-2xl"
+        className="w-full max-w-md rounded-3xl border p-4 text-white juicy"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-3">
@@ -65,7 +65,7 @@ export function ScoreKeypadModal({ player, activeRank, onClose, onApplyDelta }) 
           <button
             type="button"
             onClick={onClose}
-            className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-sm font-medium"
+            className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-sm font-medium juicy-btn"
           >
             Done
           </button>
@@ -79,7 +79,7 @@ export function ScoreKeypadModal({ player, activeRank, onClose, onApplyDelta }) 
                 key={ball.label}
                 type="button"
                 onClick={() => handleQuickBall(ball.value)}
-                className="py-2 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-center transition"
+                className="py-2 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-center transition juicy-chip"
               >
                 <div className="text-xs font-bold">{ball.pointsText}</div>
                 <div className="text-[10px] opacity-70">{ball.label}</div>
@@ -99,7 +99,7 @@ export function ScoreKeypadModal({ player, activeRank, onClose, onApplyDelta }) 
               key={key}
               type="button"
               onClick={() => handleKeyPress(key)}
-              className="h-12 rounded-2xl bg-white/10 hover:bg-white/15 active:scale-95 text-lg font-semibold transition"
+              className="h-12 rounded-2xl bg-white/10 hover:bg-white/20 active:scale-95 text-lg font-semibold transition juicy-chip"
             >
               {key}
             </button>
@@ -111,7 +111,7 @@ export function ScoreKeypadModal({ player, activeRank, onClose, onApplyDelta }) 
             type="button"
             disabled={typedAmount === 0}
             onClick={() => handleCommit(-1)}
-            className="py-3 rounded-2xl bg-red-500/25 border border-red-400/40 text-red-200 font-semibold disabled:opacity-35 hover:bg-red-500/35 transition"
+            className="py-3 rounded-2xl bg-red-500/25 border border-red-400/40 text-red-200 font-semibold disabled:opacity-35 hover:bg-red-500/35 transition juicy-btn"
           >
             − Minus {typedAmount || 0}
           </button>
@@ -123,7 +123,7 @@ export function ScoreKeypadModal({ player, activeRank, onClose, onApplyDelta }) 
               backgroundColor: activeRank.accentBg,
               color: activeRank.accentText,
             }}
-            className="py-3 rounded-2xl font-bold disabled:opacity-35 transition"
+            className="py-3 rounded-2xl font-bold disabled:opacity-35 transition juicy-btn"
           >
             + Add {typedAmount || 0}
           </button>

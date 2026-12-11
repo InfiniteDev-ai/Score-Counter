@@ -13,6 +13,7 @@ function loadInitialRankState() {
         cycleStartAt: now,
         selectedRankId: null,
         autoRankTheme: true,
+        upgradedThisCycle: false,
       };
     }
     const parsed = JSON.parse(raw);
@@ -27,6 +28,7 @@ function loadInitialRankState() {
         selectedRankId: parsed.selectedRankId || null,
         autoRankTheme:
           typeof parsed.autoRankTheme === 'boolean' ? parsed.autoRankTheme : true,
+        upgradedThisCycle: false,
       };
     }
     return {
@@ -35,6 +37,7 @@ function loadInitialRankState() {
       selectedRankId: parsed.selectedRankId || null,
       autoRankTheme:
         typeof parsed.autoRankTheme === 'boolean' ? parsed.autoRankTheme : true,
+      upgradedThisCycle: parsed.upgradedThisCycle === true,
     };
   } catch {
     return {
@@ -42,6 +45,7 @@ function loadInitialRankState() {
       cycleStartAt: now,
       selectedRankId: null,
       autoRankTheme: true,
+      upgradedThisCycle: false,
     };
   }
 }
@@ -71,6 +75,7 @@ export function useRankSystem() {
             ...prev,
             rankClicks: 0,
             cycleStartAt: prev.cycleStartAt + cyclesPassed * CYCLE_DURATION_MS,
+            upgradedThisCycle: false,
           };
         }
         return prev;
@@ -110,10 +115,14 @@ export function useRankSystem() {
   );
 
   function clickUpgradeButton() {
-    setRankState((prev) => ({
-      ...prev,
-      rankClicks: prev.rankClicks + 1,
-    }));
+    setRankState((prev) => {
+      if (prev.upgradedThisCycle) return prev;
+      return {
+        ...prev,
+        rankClicks: prev.rankClicks + 1,
+        upgradedThisCycle: true,
+      };
+    });
   }
 
   function jumpToNextRank() {
@@ -136,6 +145,7 @@ export function useRankSystem() {
         cycleStartAt: Date.now(),
         autoRankTheme: true,
         selectedRankId: null,
+        upgradedThisCycle: false,
       };
     });
   }
@@ -145,6 +155,7 @@ export function useRankSystem() {
       ...prev,
       rankClicks: 0,
       cycleStartAt: Date.now(),
+      upgradedThisCycle: false,
     }));
   }
 
@@ -170,11 +181,13 @@ export function useRankSystem() {
       cycleStartAt: Date.now(),
       selectedRankId: null,
       autoRankTheme: true,
+      upgradedThisCycle: false,
     });
   }
 
   return {
     rankClicks: rankState.rankClicks,
+    upgradedThisCycle: rankState.upgradedThisCycle,
     earnedRank,
     nextRank,
     activeRank,

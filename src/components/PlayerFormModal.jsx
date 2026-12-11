@@ -94,7 +94,7 @@ export function PlayerFormModal({
           backgroundColor: activeRank.surfaceBg,
           borderColor: activeRank.surfaceBorder,
         }}
-        className="w-full max-w-md rounded-3xl border p-5 text-white shadow-2xl space-y-4"
+        className="w-full max-w-md rounded-3xl border p-5 text-white space-y-4 juicy"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between">
@@ -136,7 +136,7 @@ export function PlayerFormModal({
                   key={word}
                   type="button"
                   onClick={() => handleToggleWord(word)}
-                  className={`px-2.5 py-1 rounded-full text-xs font-semibold border transition ${
+                  className={`px-2.5 py-1 rounded-full text-xs font-semibold border transition juicy-chip ${
                     active
                       ? 'bg-white text-black border-white'
                       : 'bg-white/10 text-white/85 border-white/15 hover:bg-white/20'
@@ -212,7 +212,7 @@ export function PlayerFormModal({
                 onDeletePlayer(player.id);
                 onClose();
               }}
-              className="px-4 py-2.5 rounded-2xl bg-red-500/20 text-red-200 border border-red-400/30 text-sm font-semibold hover:bg-red-500/30"
+              className="px-4 py-2.5 rounded-2xl bg-red-500/20 text-red-200 border border-red-400/30 text-sm font-semibold hover:bg-red-500/30 juicy-btn"
             >
               Delete
             </button>
@@ -226,7 +226,7 @@ export function PlayerFormModal({
               backgroundColor: activeRank.accentBg,
               color: activeRank.accentText,
             }}
-            className="px-5 py-2.5 rounded-2xl text-sm font-bold"
+            className="px-5 py-2.5 rounded-2xl text-sm font-bold juicy-btn"
           >
             {mode === 'add' ? 'Add Player' : 'Save Changes'}
           </button>

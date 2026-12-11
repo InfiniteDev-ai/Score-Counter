@@ -18,10 +18,34 @@ export function shadeHex(hex, percent) {
   return `#${toHex(adjust(r))}${toHex(adjust(g))}${toHex(adjust(b))}`;
 }
 
+export function mixHex(hexA, hexB, ratioB = 0.5) {
+  const a = hexToRgb(hexA);
+  const b = hexToRgb(hexB);
+  const t = Math.max(0, Math.min(1, ratioB));
+  const mix = (x, y) => Math.round(x * (1 - t) + y * t);
+  const toHex = (n) => n.toString(16).padStart(2, '0');
+  return `#${toHex(mix(a.r, b.r))}${toHex(mix(a.g, b.g))}${toHex(mix(a.b, b.b))}`;
+}
+
+export function getRankSurfacePalette(rank) {
+  const base = rank.appBg;
+  return {
+    base,
+    ink: shadeHex(base, -55),
+    cardBg: mixHex(base, '#FFFFFF', 0.93),
+    cardBorder: mixHex(base, '#FFFFFF', 0.55),
+    panelBg: mixHex(base, '#FFFFFF', 0.88),
+    panelBorder: mixHex(base, '#FFFFFF', 0.72),
+    buttonBg: mixHex(base, '#FFFFFF', 0.85),
+    trackBg: mixHex(base, '#FFFFFF', 0.8),
+    ctaText: getContrastTextColor(base),
+  };
+}
+
 export function getContrastTextColor(hex) {
   const { r, g, b } = hexToRgb(hex);
   const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-  return luminance > 0.62 ? '#161B22' : '#FFFFFF';
+  return luminance > 0.5 ? '#161B22' : '#FFFFFF';
 }
 
 export function resolvePlayerPalette(player) {

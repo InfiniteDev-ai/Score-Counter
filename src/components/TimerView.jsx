@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from 'react';
+import { getRankSurfacePalette } from '../utils/playerHelpers';
 
 export function TimerView({ activeRank }) {
   const [seconds, setSeconds] = useState(30);
   const [running, setRunning] = useState(false);
+  const palette = getRankSurfacePalette(activeRank);
 
   useEffect(() => {
     if (!running) return;
@@ -15,17 +17,18 @@ export function TimerView({ activeRank }) {
   return (
     <div
       style={{
-        backgroundColor: activeRank.surfaceBg,
-        borderColor: activeRank.surfaceBorder,
+        backgroundColor: palette.cardBg,
+        borderColor: palette.cardBorder,
+        color: palette.ink,
       }}
-      className="rounded-3xl border p-6 text-center space-y-5"
+      className="rounded-3xl border p-6 text-center space-y-5 juicy"
     >
       <div>
         <p className="text-xs uppercase tracking-wider opacity-70">Snooker Shot Clock</p>
         <h2 className="text-xl font-bold mt-1">Shot Timer</h2>
       </div>
 
-      <div className="text-6xl font-bold tabular-nums py-4">{seconds}s</div>
+      <div className="text-6xl font-bold tabular-nums py-4 score-pop">{seconds}s</div>
 
       <div className="grid grid-cols-3 gap-2">
         {[15, 30, 45].map((preset) => (
@@ -36,7 +39,11 @@ export function TimerView({ activeRank }) {
               setRunning(false);
               setSeconds(preset);
             }}
-            className="py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold"
+            style={{
+              backgroundColor: palette.panelBg,
+              borderColor: palette.panelBorder,
+            }}
+            className="py-2 rounded-xl border hover:brightness-95 text-xs font-semibold juicy-btn"
           >
             {preset}s
           </button>
@@ -48,10 +55,10 @@ export function TimerView({ activeRank }) {
           type="button"
           onClick={() => setRunning((r) => !r)}
           style={{
-            backgroundColor: activeRank.accentBg,
-            color: activeRank.accentText,
+            backgroundColor: palette.base,
+            color: palette.ctaText,
           }}
-          className="flex-1 py-3 rounded-2xl font-bold text-sm"
+          className="flex-1 py-3 rounded-2xl font-bold text-sm juicy-btn"
         >
           {running ? 'Pause' : 'Start'}
         </button>
@@ -61,7 +68,11 @@ export function TimerView({ activeRank }) {
             setRunning(false);
             setSeconds(30);
           }}
-          className="px-4 py-3 rounded-2xl bg-white/10 hover:bg-white/15 text-sm font-semibold"
+          style={{
+            backgroundColor: palette.buttonBg,
+            borderColor: palette.panelBorder,
+          }}
+          className="px-4 py-3 rounded-2xl border hover:brightness-95 text-sm font-semibold juicy-btn"
         >
           Reset
         </button>
