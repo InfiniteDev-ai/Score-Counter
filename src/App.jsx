@@ -6,6 +6,7 @@ import {
   RANK_TIERS,
 } from './data/snookerConfig';
 import { useRankSystem } from './hooks/useRankSystem';
+import { usePersistentState } from './hooks/usePersistentState';
 import { findMatchedSpecialWord, shadeHex } from './utils/playerHelpers';
 import {
   ChevronDownIcon,
@@ -31,10 +32,16 @@ const INTRO_HIDDEN_KEY = 'snooker_intro_hidden_v1';
 
 export function App() {
   const [activeTab, setActiveTab] = useState('counters');
-  const [frameNumber, setFrameNumber] = useState(1);
-  const [players, setPlayers] = useState(INITIAL_PLAYERS);
-  const [history, setHistory] = useState([]);
-  const [specialWords, setSpecialWords] = useState(DEFAULT_SPECIAL_WORDS);
+  const [frameNumber, setFrameNumber] = usePersistentState('snooker_frame_v1', 1);
+  const [players, setPlayers] = usePersistentState(
+    'snooker_players_v1',
+    INITIAL_PLAYERS
+  );
+  const [history, setHistory] = usePersistentState('snooker_history_v1', []);
+  const [specialWords, setSpecialWords] = usePersistentState(
+    'snooker_special_words_v1',
+    DEFAULT_SPECIAL_WORDS
+  );
 
   const [keypadPlayerId, setKeypadPlayerId] = useState(null);
   const [formModalState, setFormModalState] = useState({ mode: null, playerId: null });
@@ -256,7 +263,7 @@ export function App() {
           backgroundColor: activeRank.headerBg,
           borderColor: activeRank.surfaceBorder,
         }}
-        className="sticky top-0 z-20 border-b backdrop-blur-xs game-header"
+        className="sticky top-0 z-20 border-b backdrop-blur-xs game-header pt-[env(safe-area-inset-top)]"
       >
         <div className="max-w-xl mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
@@ -407,7 +414,7 @@ export function App() {
           backgroundColor: activeRank.navBg,
           borderColor: activeRank.surfaceBorder,
         }}
-        className="fixed bottom-0 inset-x-0 z-20 border-t rounded-t-3xl game-nav"
+        className="fixed bottom-0 inset-x-0 z-20 border-t rounded-t-3xl game-nav pb-[env(safe-area-inset-bottom)]"
       >
         <div className="max-w-xl mx-auto grid grid-cols-4 px-2 py-1.5">
           {[
