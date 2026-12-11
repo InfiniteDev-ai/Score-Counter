@@ -1,8 +1,9 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   DEFAULT_SPECIAL_WORDS,
   INITIAL_PLAYERS,
   PLAYER_COLOR_PALETTE,
+  RANK_TIERS,
 } from './data/snookerConfig';
 import { useRankSystem } from './hooks/useRankSystem';
 import { findMatchedSpecialWord, shadeHex } from './utils/playerHelpers';
@@ -23,6 +24,10 @@ import { PlayerFormModal } from './components/PlayerFormModal';
 import { RankView } from './components/RankView';
 import { TimerView } from './components/TimerView';
 import { SettingsView } from './components/SettingsView';
+import { IntroModal } from './components/IntroModal';
+import { RankUpCelebration } from './components/RankUpCelebration';
+
+const INTRO_HIDDEN_KEY = 'snooker_intro_hidden_v1';
 
 export function App() {
   const [activeTab, setActiveTab] = useState('counters');
@@ -35,6 +40,14 @@ export function App() {
   const [formModalState, setFormModalState] = useState({ mode: null, playerId: null });
   const [showHistoryModal, setShowHistoryModal] = useState(false);
   const [showMenuModal, setShowMenuModal] = useState(false);
+  const [showIntro, setShowIntro] = useState(() => {
+    try {
+      return window.localStorage.getItem(INTRO_HIDDEN_KEY) !== '1';
+    } catch {
+      return true;
+    }
+  });
+  const [celebrateRank, setCelebrateRank] = useState(null);
 
   const {
     rankClicks,
@@ -51,6 +64,22 @@ export function App() {
     selectRankTheme,
     resetRankProgress,
   } = useRankSystem();
+
+  const earnedRankIndex = useMemo(
+    () => RANK_TIERS.findIndex((rank) => rank.id === earnedRank.id),
+    [earnedRank.id]
+  );
+  const previousEarnedRankIndex = useRef(earnedRankIndex);
+
+  useEffect(() => {
+    if (
+      previousEarnedRankIndex.current !== -1 &&
+      earnedRankIndex > previousEarnedRankIndex.current
+    ) {
+      setCelebrateRank(earnedRank);
+    }
+    previousEarnedRankIndex.current = earnedRankIndex;
+  }, [earnedRankIndex, earnedRank]);
 
   const pageBackground = useMemo(
     () =>
@@ -193,6 +222,26 @@ export function App() {
 
   function handleRemoveSpecialWord(word) {
     setSpecialWords((prev) => prev.filter((w) => w !== word));
+  }
+
+  function handleCloseIntro(remember) {
+    if (remember) {
+      try {
+        window.localStorage.setItem(INTRO_HIDDEN_KEY, '1');
+      } catch {
+        // Ignore storage errors
+      }
+    }
+    setShowIntro(false);
+  }
+
+  function handleShowIntroAgain() {
+    try {
+      window.localStorage.removeItem(INTRO_HIDDEN_KEY);
+    } catch {
+      // Ignore storage errors
+    }
+    setShowIntro(true);
   }
 
   return (
@@ -348,6 +397,7 @@ export function App() {
             onSimulateNext24Hours={simulateNext24Hours}
             onResetAllScores={handleResetAllScores}
             onResetRankProgress={resetRankProgress}
+            onShowIntro={handleShowIntroAgain}
           />
         )}
       </main>
@@ -517,6 +567,17 @@ export function App() {
             </button>
           </div>
         </div>
+      )}
+
+      {showIntro && (
+        <IntroModal activeRank={activeRank} onClose={handleCloseIntro} />
+      )}
+
+      {celebrateRank && (
+        <RankUpCelebration
+          rank={celebrateRank}
+          onClose={() => setCelebrateRank(null)}
+        />
       )}
     </div>
   );

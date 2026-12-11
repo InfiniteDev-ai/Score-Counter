@@ -9,6 +9,7 @@ export function SettingsView({
   onSimulateNext24Hours,
   onResetAllScores,
   onResetRankProgress,
+  onShowIntro,
 }) {
   const [newWord, setNewWord] = useState('');
   const palette = getRankSurfacePalette(activeRank);
@@ -119,6 +120,18 @@ export function SettingsView({
           className="w-full py-2.5 px-3.5 rounded-2xl border text-left text-sm font-semibold juicy-btn"
         >
           Reset All Player Scores
+        </button>
+
+        <button
+          type="button"
+          onClick={onShowIntro}
+          style={{
+            backgroundColor: palette.buttonBg,
+            borderColor: palette.panelBorder,
+          }}
+          className="w-full py-2.5 px-3.5 rounded-2xl border text-left text-sm font-semibold juicy-btn"
+        >
+          Show App Intro Again
         </button>
 
         <button

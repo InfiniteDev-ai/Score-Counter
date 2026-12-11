@@ -1,0 +1,127 @@
+/* ── Intro + rank-up celebration animations ── */
+
+@keyframes overlay-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.celebration-overlay {
+  animation: overlay-fade-in 0.25s ease-out both;
+}
+
+@keyframes celebration-card-pop {
+  0% {
+    transform: scale(0.72) translateY(26px);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.03) translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) translateY(0);
+  }
+}
+
+.celebration-card {
+  animation: celebration-card-pop 0.5s cubic-bezier(0.18, 0.89, 0.32, 1.18) both;
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--drift, 0px), 112vh, 0) rotate(var(--spin, 720deg));
+    opacity: 0;
+  }
+}
+
+.confetti-piece {
+  position: absolute;
+  top: 0;
+  border-radius: 2px;
+  will-change: transform, opacity;
+  animation-name: confetti-fall;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes trophy-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(2deg);
+  }
+}
+
+.celebration-badge {
+  animation: trophy-bob 2.2s ease-in-out infinite;
+}
+
+@keyframes rank-ring-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.32);
+  }
+  70% {
+    box-shadow: 0 0 0 18px rgba(255, 255, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+  }
+}
+
+.celebration-ring {
+  animation: rank-ring-pulse 1.9s ease-out infinite;
+}
+
+@keyframes intro-pop {
+  0% {
+    transform: scale(0.86) translateY(16px);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+.intro-card {
+  animation: intro-pop 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+
+@keyframes intro-ball-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.intro-ball {
+  animation: intro-ball-bounce 1.7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .celebration-overlay,
+  .celebration-card,
+  .confetti-piece,
+  .celebration-badge,
+  .celebration-ring,
+  .intro-card,
+  .intro-ball {
+    animation: none !important;
+  }
+}
