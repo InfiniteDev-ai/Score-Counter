@@ -52,20 +52,16 @@ export function App() {
     resetRankProgress,
   } = useRankSystem();
 
-  const isCountersTab = activeTab === 'counters';
-
   const pageBackground = useMemo(
     () =>
-      isCountersTab
-        ? '#101113'
-        : `radial-gradient(120% 100% at 50% -10%, ${shadeHex(
-            activeRank.appBg,
-            30
-          )} 0%, ${activeRank.appBg} 48%, ${shadeHex(
-            activeRank.appBg,
-            -25
-          )} 100%)`,
-    [isCountersTab, activeRank.appBg]
+      `radial-gradient(120% 100% at 50% -10%, ${shadeHex(
+        activeRank.appBg,
+        30
+      )} 0%, ${activeRank.appBg} 48%, ${shadeHex(
+        activeRank.appBg,
+        -25
+      )} 100%)`,
+    [activeRank.appBg]
   );
 
   const isCompactCards = players.length >= 3;
@@ -202,44 +198,47 @@ export function App() {
   return (
     <div
       style={{ background: pageBackground }}
-      className={`h-[100dvh] overflow-hidden text-white relative transition-colors duration-500 flex flex-col ${
-        isCountersTab ? '' : 'game-shell'
-      }`}
+      className="h-[100dvh] overflow-hidden text-white relative transition-colors duration-500 flex flex-col game-shell"
     >
-      {!isCountersTab && <RankFlyingBackground rankId={activeRank.id} />}
+      <RankFlyingBackground rankId={activeRank.id} />
 
       <header
         style={{
-          backgroundColor: isCountersTab ? '#101113' : activeRank.headerBg,
-          borderColor: isCountersTab ? 'transparent' : activeRank.surfaceBorder,
+          backgroundColor: activeRank.headerBg,
+          borderColor: activeRank.surfaceBorder,
         }}
-        className={`sticky top-0 z-20 border-b ${
-          isCountersTab ? '' : 'backdrop-blur-xs game-header'
-        }`}
+        className="sticky top-0 z-20 border-b backdrop-blur-xs game-header"
       >
-        <div className="max-w-xl mx-auto px-3.5 py-2 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1">
+        <div className="max-w-xl mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setActiveTab('rank')}
-              className="inline-flex items-center gap-1 px-1 py-1 text-base font-semibold text-white/80 hover:text-white transition"
+              style={{
+                backgroundColor: activeRank.badgeBg,
+                color: activeRank.badgeText,
+              }}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-white/10 juicy-chip"
             >
-              <span>{activeRank.name.charAt(0)}</span>
-              <ChevronDownIcon className="w-4 h-4" />
+              <span>{activeRank.name}</span>
+              <ChevronDownIcon className="w-3.5 h-3.5" />
             </button>
+            <span className="text-xs opacity-65 font-medium bg-white/10 px-2 py-1 rounded-lg">
+              F{frameNumber}
+            </span>
           </div>
 
-          <div className="text-center leading-tight">
-            <div className="text-lg font-semibold tabular-nums">{totalSum}</div>
-            <div className="text-[11px] text-white/55">Sum</div>
+          <div className="text-center leading-tight bg-white/10 rounded-xl px-3 py-1 juicy-chip">
+            <div className="text-base font-bold tabular-nums">{totalSum}</div>
+            <div className="text-[11px] opacity-65">Sum</div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1">
             <button
               type="button"
               onClick={() => setFormModalState({ mode: 'add', playerId: null })}
               aria-label="Add player"
-              className="text-white/80 hover:text-white active:scale-95 transition"
+              className="p-2 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 transition juicy-chip"
             >
               <PlusIcon className="w-6 h-6" />
             </button>
@@ -247,7 +246,7 @@ export function App() {
               type="button"
               onClick={() => setShowHistoryModal(true)}
               aria-label="Score history"
-              className="text-white/80 hover:text-white active:scale-95 transition"
+              className="p-2 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 transition juicy-chip"
             >
               <HistoryIcon className="w-5 h-5" />
             </button>
@@ -255,7 +254,7 @@ export function App() {
               type="button"
               onClick={() => setShowMenuModal(true)}
               aria-label="More options"
-              className="text-white/80 hover:text-white active:scale-95 transition"
+              className="p-2 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 transition juicy-chip"
             >
               <DotsVerticalIcon className="w-5 h-5" />
             </button>
@@ -355,12 +354,12 @@ export function App() {
 
       <nav
         style={{
-          backgroundColor: isCountersTab ? '#141415' : activeRank.navBg,
-          borderColor: 'rgba(255,255,255,0.08)',
+          backgroundColor: activeRank.navBg,
+          borderColor: activeRank.surfaceBorder,
         }}
-        className="fixed bottom-0 inset-x-0 z-20 border-t"
+        className="fixed bottom-0 inset-x-0 z-20 border-t rounded-t-3xl game-nav"
       >
-        <div className="max-w-xl mx-auto grid grid-cols-4 px-2 pt-1.5 pb-2">
+        <div className="max-w-xl mx-auto grid grid-cols-4 px-2 py-1.5">
           {[
             { id: 'counters', label: 'Counters', Icon: CountersNavIcon },
             { id: 'rank', label: 'Rank', Icon: RankNavIcon },
@@ -368,17 +367,35 @@ export function App() {
             { id: 'settings', label: 'Settings', Icon: SettingsNavIcon },
           ].map(({ id, label, Icon }) => {
             const active = activeTab === id;
-            const color = active ? '#3DDC84' : 'rgba(255,255,255,0.55)';
             return (
               <button
                 key={id}
                 type="button"
                 onClick={() => setActiveTab(id)}
-                style={{ color }}
-                className="flex flex-col items-center justify-center gap-1 py-1 transition active:scale-95"
+                className="flex flex-col items-center justify-center py-1 rounded-2xl transition active:scale-95"
               >
-                <Icon className="w-6 h-6" />
-                <span className={`text-[11px] ${active ? 'font-semibold' : ''}`}>
+                <span
+                  style={
+                    active
+                      ? {
+                          backgroundColor: activeRank.badgeBg,
+                          color: activeRank.badgeText,
+                        }
+                      : undefined
+                  }
+                  className={`px-4 py-1 rounded-full transition ${
+                    active
+                      ? 'font-semibold nav-pill-active'
+                      : 'opacity-65 hover:opacity-100'
+                  }`}
+                >
+                  <Icon className="w-5 h-5" />
+                </span>
+                <span
+                  className={`text-[11px] mt-0.5 ${
+                    active ? 'font-semibold opacity-100' : 'opacity-65'
+                  }`}
+                >
                   {label}
                 </span>
               </button>
