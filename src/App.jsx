@@ -27,6 +27,7 @@ import { TimerView } from './components/TimerView';
 import { SettingsView } from './components/SettingsView';
 import { IntroModal } from './components/IntroModal';
 import { RankUpCelebration } from './components/RankUpCelebration';
+import { AdSlot, ADS_ENABLED } from './components/AdSlot';
 
 const INTRO_HIDDEN_KEY = 'snooker_intro_hidden_v1';
 
@@ -318,7 +319,11 @@ export function App() {
         </div>
       </header>
 
-      <main className="relative z-10 flex-1 min-h-0 overflow-y-auto flex flex-col max-w-xl w-full mx-auto px-3.5 pt-3.5 pb-24">
+      <main
+        className={`relative z-10 flex-1 min-h-0 overflow-y-auto flex flex-col max-w-xl w-full mx-auto px-3.5 pt-3.5 ${
+          ADS_ENABLED ? 'pb-44' : 'pb-24'
+        }`}
+      >
         {activeTab === 'counters' && (
           <div
             className={players.length ? 'grid gap-2.5 flex-1 min-h-0' : 'space-y-3.5'}
@@ -416,6 +421,13 @@ export function App() {
         }}
         className="fixed bottom-0 inset-x-0 z-20 border-t rounded-t-3xl game-nav pb-[env(safe-area-inset-bottom)]"
       >
+        {ADS_ENABLED && (
+          <div className="max-w-xl mx-auto px-2 pt-1.5">
+            <div className="overflow-hidden rounded-lg bg-white/5">
+              <AdSlot minHeight={50} />
+            </div>
+          </div>
+        )}
         <div className="max-w-xl mx-auto grid grid-cols-4 px-2 py-1.5">
           {[
             { id: 'counters', label: 'Counters', Icon: CountersNavIcon },

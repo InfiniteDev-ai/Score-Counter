@@ -134,6 +134,19 @@ export function SettingsView({
           Show App Intro Again
         </button>
 
+        <a
+          href="./privacy.html"
+          target="_blank"
+          rel="noreferrer"
+          style={{
+            backgroundColor: palette.buttonBg,
+            borderColor: palette.panelBorder,
+          }}
+          className="block w-full py-2.5 px-3.5 rounded-2xl border text-left text-sm font-semibold juicy-btn"
+        >
+          Privacy Policy
+        </a>
+
         <button
           type="button"
           onClick={onResetRankProgress}

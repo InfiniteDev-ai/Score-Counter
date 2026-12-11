@@ -1,0 +1,7 @@
+# Google AdSense ads.txt
+# After AdSense approves your site:
+# 1. Copy this file to public/ads.txt
+# 2. Replace pub-XXXXXXXXXXXXXXXX with your own publisher ID
+# 3. Deploy, then open https://your-domain.com/ads.txt to verify
+#
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
