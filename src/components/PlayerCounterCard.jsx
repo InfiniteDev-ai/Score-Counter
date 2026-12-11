@@ -50,23 +50,17 @@ export function PlayerCounterCard({
   const textColor = isSpecial
     ? getContrastTextColor(specialCardBg)
     : basePalette.text;
-  const scoreTextClass = dense ? 'text-4xl' : compact ? 'text-5xl' : 'text-6xl';
+  const scoreTextClass = 'text-[clamp(3rem,14vh,7rem)]';
   const bodyMinHeight = dense ? 'min-h-[84px]' : compact ? 'min-h-[96px]' : 'min-h-[152px]';
   const zoneMinHeight = dense ? 'min-h-[72px]' : compact ? 'min-h-[84px]' : 'min-h-[124px]';
   const actionIconClass = dense ? 'w-5 h-5' : compact ? 'w-6 h-6' : 'w-7 h-7';
   const headerIconClass = compact ? 'w-4 h-4' : 'w-5 h-5';
 
-  const horizontalScoreClass = tiny ? 'text-2xl' : dense ? 'text-3xl' : 'text-4xl';
-  const horizontalIconClass = tiny
-    ? 'w-4 h-4'
+  const horizontalScoreClass = tiny
+    ? 'text-[clamp(1.5rem,6vh,2.75rem)]'
     : dense
-      ? 'w-5 h-5'
-      : 'w-6 h-6';
-  const horizontalBtnClass = tiny
-    ? 'h-9 w-8'
-    : dense
-      ? 'h-10 w-9'
-      : 'h-12 w-10';
+      ? 'text-[clamp(2rem,8vh,3.5rem)]'
+      : 'text-[clamp(2.5rem,11vh,5rem)]';
   const horizontalNameClass = tiny
     ? 'text-[11px]'
     : dense
@@ -77,82 +71,109 @@ export function PlayerCounterCard({
     : dense
       ? 'text-[9px]'
       : 'text-[10px]';
-  const horizontalPadding = tiny
-    ? 'px-1 py-1 gap-0.5'
+  const horizontalSideBtnClass = tiny
+    ? 'w-8'
     : dense
-      ? 'px-1.5 py-1.5 gap-1'
-      : 'px-2 py-2 gap-1.5';
-  const horizontalSpecialPadding = tiny
-    ? 'px-1.5 pt-4 pb-1.5 gap-0.5'
+      ? 'w-10'
+      : 'w-12';
+  const horizontalSideIconClass = tiny
+    ? 'w-4 h-4'
     : dense
-      ? 'px-2 pt-5 pb-2 gap-1'
-      : 'px-2.5 pt-6 pb-2.5 gap-1.5';
+      ? 'w-5 h-5'
+      : 'w-6 h-6';
+  const stripBtnClass = tiny ? 'p-0.5' : 'p-1';
+  const stripIconClass = tiny ? 'w-3 h-3' : 'w-3.5 h-3.5';
 
   const compactRow = (
-    <div
-      className={`relative z-10 flex items-center w-full h-full ${
-        isSpecial ? horizontalSpecialPadding : horizontalPadding
-      }`}
-    >
-      <button
-        type="button"
-        onClick={() => onResetPlayer(player.id)}
-        aria-label={`Reset ${player.name}`}
-        className={`shrink-0 ${horizontalBtnClass} flex items-center justify-center rounded-xl opacity-75 hover:opacity-100 hover:bg-black/15 active:scale-95 transition`}
+    <div className="relative z-10 flex flex-col w-full h-full">
+      <div
+        style={
+          isSpecial
+            ? {
+                backgroundColor: headerBackground,
+                color: headerTextColor,
+              }
+            : undefined
+        }
+        className={`shrink-0 flex items-center gap-1 ${
+          isSpecial
+            ? tiny
+              ? 'pt-4 pb-1 px-2'
+              : 'pt-5 pb-1.5 px-2.5'
+            : tiny
+              ? 'pt-1 pb-0.5 px-1.5'
+              : 'pt-1.5 pb-1 px-2'
+        }`}
       >
-        <ResetIcon className={horizontalIconClass} />
-      </button>
-
-      <button
-        type="button"
-        onClick={() => onOpenEdit(player.id)}
-        aria-label={`Edit ${player.name}`}
-        style={{
-          backgroundColor: headerBackground,
-          color: headerTextColor,
-          borderColor: 'rgba(255,255,255,0.22)',
-        }}
-        className={`min-w-0 flex-1 text-left rounded-xl px-1.5 py-1 border`}
-      >
-        <div className={`truncate font-bold tracking-tight ${horizontalNameClass}`}>
-          {player.name}
-        </div>
-        <div className={`truncate opacity-70 font-medium ${horizontalMetaClass}`}>
-          Break {player.currentBreak} · High {player.highestBreak}
-          {isSpecial && !dense ? ` · ${matchedSpecialWord}` : ''}
-        </div>
-      </button>
-
-      <button
-        type="button"
-        onClick={() => onDelta(player.id, -1)}
-        aria-label={`Subtract 1 from ${player.name}`}
-        className={`shrink-0 ${horizontalBtnClass} flex items-center justify-center rounded-xl bg-black/10 opacity-80 hover:opacity-100 hover:bg-black/20 active:scale-95 transition`}
-      >
-        <MinusIcon className={horizontalIconClass} />
-      </button>
-
-      <button
-        type="button"
-        onClick={() => onOpenKeypad(player.id)}
-        aria-label={`Open keypad for ${player.name}, current score ${player.score}`}
-        className={`shrink-0 ${horizontalBtnClass} flex items-center justify-center rounded-xl bg-black/5 hover:bg-black/10 active:scale-[0.97] transition`}
-      >
-        <span
-          className={`${horizontalScoreClass} font-bold leading-none tabular-nums tracking-tight score-pop`}
+        <button
+          type="button"
+          onClick={() => onResetPlayer(player.id)}
+          aria-label={`Reset ${player.name}`}
+          className={`shrink-0 ${stripBtnClass} rounded-full opacity-70 hover:opacity-100 hover:bg-black/15 active:scale-95 transition`}
         >
-          {player.score}
-        </span>
-      </button>
+          <ResetIcon className={stripIconClass} />
+        </button>
 
-      <button
-        type="button"
-        onClick={() => onDelta(player.id, 1)}
-        aria-label={`Add 1 to ${player.name}`}
-        className={`shrink-0 ${horizontalBtnClass} flex items-center justify-center rounded-xl bg-black/10 opacity-80 hover:opacity-100 hover:bg-black/20 active:scale-95 transition`}
-      >
-        <PlusIcon className={horizontalIconClass} />
-      </button>
+        <button
+          type="button"
+          onClick={() => onOpenEdit(player.id)}
+          aria-label={`Edit ${player.name}`}
+          className="min-w-0 flex-1 text-left"
+        >
+          <div className={`truncate font-bold tracking-tight ${horizontalNameClass}`}>
+            {player.name}
+          </div>
+        </button>
+
+        <span
+          className={`shrink-0 opacity-65 font-medium tabular-nums ${horizontalMetaClass}`}
+        >
+          B {player.currentBreak} · H {player.highestBreak}
+          {isSpecial && !tiny ? ` · ${matchedSpecialWord}` : ''}
+        </span>
+
+        <button
+          type="button"
+          onClick={() => onOpenEdit(player.id)}
+          aria-label={`Edit ${player.name}`}
+          className={`shrink-0 ${stripBtnClass} rounded-full opacity-70 hover:opacity-100 hover:bg-black/15 active:scale-95 transition`}
+        >
+          <PencilIcon className={stripIconClass} />
+        </button>
+      </div>
+
+      <div className="flex-1 min-h-0 flex items-stretch gap-1 px-1.5 pb-1.5 pt-0.5">
+        <button
+          type="button"
+          onClick={() => onDelta(player.id, -1)}
+          aria-label={`Subtract 1 from ${player.name}`}
+          className={`shrink-0 ${horizontalSideBtnClass} h-full flex items-center justify-center rounded-2xl bg-black/10 opacity-80 hover:opacity-100 hover:bg-black/20 active:scale-95 transition`}
+        >
+          <MinusIcon className={horizontalSideIconClass} />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => onOpenKeypad(player.id)}
+          aria-label={`Open keypad for ${player.name}, current score ${player.score}`}
+          className="flex-1 min-w-0 h-full flex items-center justify-center rounded-2xl hover:bg-black/10 active:scale-[0.99] transition"
+        >
+          <span
+            className={`${horizontalScoreClass} font-bold leading-none tabular-nums tracking-tight score-pop`}
+          >
+            {player.score}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => onDelta(player.id, 1)}
+          aria-label={`Add 1 to ${player.name}`}
+          className={`shrink-0 ${horizontalSideBtnClass} h-full flex items-center justify-center rounded-2xl bg-black/10 opacity-80 hover:opacity-100 hover:bg-black/20 active:scale-95 transition`}
+        >
+          <PlusIcon className={horizontalSideIconClass} />
+        </button>
+      </div>
     </div>
   );
 
