@@ -49,11 +49,89 @@ export function PlayerCounterCard({
   const textColor = isSpecial
     ? getContrastTextColor(specialCardBg)
     : basePalette.text;
-  const scoreTextClass = dense ? 'text-3xl' : compact ? 'text-4xl' : 'text-6xl';
-  const bodyMinHeight = dense ? 'min-h-[76px]' : compact ? 'min-h-[88px]' : 'min-h-[152px]';
-  const zoneMinHeight = dense ? 'min-h-[64px]' : compact ? 'min-h-[76px]' : 'min-h-[124px]';
-  const actionIconClass = dense ? 'w-4 h-4' : compact ? 'w-5 h-5' : 'w-7 h-7';
+  const scoreTextClass = dense ? 'text-4xl' : compact ? 'text-5xl' : 'text-6xl';
+  const bodyMinHeight = dense ? 'min-h-[84px]' : compact ? 'min-h-[96px]' : 'min-h-[152px]';
+  const zoneMinHeight = dense ? 'min-h-[72px]' : compact ? 'min-h-[84px]' : 'min-h-[124px]';
+  const actionIconClass = dense ? 'w-5 h-5' : compact ? 'w-6 h-6' : 'w-7 h-7';
   const headerIconClass = compact ? 'w-4 h-4' : 'w-5 h-5';
+
+  const horizontalScoreClass = dense ? 'text-2xl' : 'text-3xl';
+  const horizontalIconClass = dense ? 'w-4 h-4' : 'w-5 h-5';
+  const horizontalBtnClass = dense ? 'h-9 w-8' : 'h-11 w-9';
+  const horizontalNameClass = dense ? 'text-xs' : 'text-sm';
+  const horizontalMetaClass = dense ? 'text-[9px]' : 'text-[10px]';
+  const horizontalPadding = dense ? 'px-1.5 py-1.5 gap-1' : 'px-2 py-2 gap-1.5';
+  const horizontalSpecialPadding = dense
+    ? 'px-2 pt-5 pb-2 gap-1'
+    : 'px-2.5 pt-6 pb-2.5 gap-1.5';
+
+  const compactRow = (
+    <div
+      className={`relative z-10 flex items-center ${
+        isSpecial ? horizontalSpecialPadding : horizontalPadding
+      }`}
+    >
+      <button
+        type="button"
+        onClick={() => onResetPlayer(player.id)}
+        aria-label={`Reset ${player.name}`}
+        className={`shrink-0 ${horizontalBtnClass} flex items-center justify-center rounded-xl opacity-75 hover:opacity-100 hover:bg-black/15 active:scale-95 transition`}
+      >
+        <ResetIcon className={horizontalIconClass} />
+      </button>
+
+      <button
+        type="button"
+        onClick={() => onOpenEdit(player.id)}
+        aria-label={`Edit ${player.name}`}
+        style={{
+          backgroundColor: headerBackground,
+          color: headerTextColor,
+          borderColor: 'rgba(255,255,255,0.22)',
+        }}
+        className={`min-w-0 flex-1 text-left rounded-xl px-1.5 py-1 border`}
+      >
+        <div className={`truncate font-bold tracking-tight ${horizontalNameClass}`}>
+          {player.name}
+        </div>
+        <div className={`truncate opacity-70 font-medium ${horizontalMetaClass}`}>
+          Break {player.currentBreak} · High {player.highestBreak}
+          {isSpecial && !dense ? ` · ${matchedSpecialWord}` : ''}
+        </div>
+      </button>
+
+      <button
+        type="button"
+        onClick={() => onDelta(player.id, -1)}
+        aria-label={`Subtract 1 from ${player.name}`}
+        className={`shrink-0 ${horizontalBtnClass} flex items-center justify-center rounded-xl bg-black/10 opacity-80 hover:opacity-100 hover:bg-black/20 active:scale-95 transition`}
+      >
+        <MinusIcon className={horizontalIconClass} />
+      </button>
+
+      <button
+        type="button"
+        onClick={() => onOpenKeypad(player.id)}
+        aria-label={`Open keypad for ${player.name}, current score ${player.score}`}
+        className={`shrink-0 ${horizontalBtnClass} flex items-center justify-center rounded-xl bg-black/5 hover:bg-black/10 active:scale-[0.97] transition`}
+      >
+        <span
+          className={`${horizontalScoreClass} font-bold leading-none tabular-nums tracking-tight score-pop`}
+        >
+          {player.score}
+        </span>
+      </button>
+
+      <button
+        type="button"
+        onClick={() => onDelta(player.id, 1)}
+        aria-label={`Add 1 to ${player.name}`}
+        className={`shrink-0 ${horizontalBtnClass} flex items-center justify-center rounded-xl bg-black/10 opacity-80 hover:opacity-100 hover:bg-black/20 active:scale-95 transition`}
+      >
+        <PlusIcon className={horizontalIconClass} />
+      </button>
+    </div>
+  );
 
   const card = (
     <div
@@ -78,6 +156,10 @@ export function PlayerCounterCard({
       {isSpecial && <div className="special-card-gloss" />}
       {isSpecial && <div className="special-card-sweep" />}
 
+      {compact ? (
+        compactRow
+      ) : (
+        <>
       <div
         style={{ backgroundColor: headerBackground, color: headerTextColor }}
         className={`relative z-10 flex items-center justify-between border-b border-white/15 ${
@@ -174,6 +256,8 @@ export function PlayerCounterCard({
           <PlusIcon className={actionIconClass} />
         </button>
       </div>
+        </>
+      )}
     </div>
   );
 

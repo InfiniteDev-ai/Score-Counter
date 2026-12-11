@@ -64,8 +64,6 @@ export function App() {
     [activeRank.appBg]
   );
 
-  const playerColumns =
-    players.length <= 2 ? 1 : players.length <= 4 ? 2 : 3;
   const isCompactCards = players.length >= 3;
   const isDenseCards = players.length > 4;
 
@@ -265,18 +263,7 @@ export function App() {
 
       <main className="relative z-10 flex-1 max-w-xl w-full mx-auto px-3.5 pt-3.5 pb-24">
         {activeTab === 'counters' && (
-          <div
-            className={
-              players.length > 0 ? 'grid gap-2.5 items-stretch' : 'space-y-3.5'
-            }
-            style={
-              players.length > 0
-                ? {
-                    gridTemplateColumns: `repeat(${playerColumns}, minmax(0, 1fr))`,
-                  }
-                : undefined
-            }
-          >
+          <div className="space-y-2.5">
             {players.map((player) => {
               const matchedWord = findMatchedSpecialWord(player.name, specialWords);
               return (
